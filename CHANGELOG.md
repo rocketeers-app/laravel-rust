@@ -2,7 +2,7 @@
 
 All notable changes to `rocketeers-laravel-rust` will be documented in this file
 
-## 0.1.0 - unreleased
+## 0.1.0 - 2026-12-11
 
 - First release, for Laravel for Rust 0.3
 - Report errors to Rocketeers with the same payload as `rocketeers-app/laravel`: exception, message, file and line, a trace with code snippets, the request (method, url, query, headers, cookies, session, ip, user agent), the logged-in user, the command and the failed job; redacted with the same rules before they leave the app
