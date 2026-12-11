@@ -1,10 +1,11 @@
 [package]
 name = "rocketeers-laravel-rust"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.99"
 description = "Rocketeers integration for Laravel for Rust: error reporting, outgoing request recording and the Rocketeers agent."
 license = "MIT"
+repository = "https://github.com/rocketeers-app/laravel-rust"
 homepage = "https://rocketeersapp.com"
 keywords = ["laravel", "monitoring", "errors", "rocketeers"]
 categories = ["development-tools::debugging", "web-programming"]

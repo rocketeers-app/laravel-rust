@@ -2,6 +2,10 @@
 
 All notable changes to `rocketeers-laravel-rust` will be documented in this file
 
+## 0.1.1 - 2026-12-11
+
+- Link the crate to its repository, rocketeers-app/laravel-rust
+
 ## 0.1.0 - 2026-12-11
 
 - First release, for Laravel for Rust 0.3
