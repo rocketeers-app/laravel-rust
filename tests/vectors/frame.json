@@ -1,0 +1,171 @@
+{
+    "token": "test-token",
+    "key": "91988b458346f828269b10c7ea035724",
+    "max_bytes": 4194304,
+    "encode": [
+        {
+            "body": "{\"t\":\"error\",\"v\":1}\n{\"t\":\"outgoing_request\",\"v\":1}",
+            "expected": "86:v1:91988b458346f828269b10c7ea035724:{\"t\":\"error\",\"v\":1}\n{\"t\":\"outgoing_request\",\"v\":1}"
+        },
+        {
+            "body": "PING",
+            "expected": "40:v1:91988b458346f828269b10c7ea035724:PING"
+        },
+        {
+            "repeat": "x",
+            "count": 4194268,
+            "expected_length": 4194312
+        },
+        {
+            "repeat": "x",
+            "count": 4194269,
+            "expected": null
+        }
+    ],
+    "parse": [
+        {
+            "name": "complete",
+            "buffer": "86:v1:91988b458346f828269b10c7ea035724:{\"t\":\"error\",\"v\":1}\n{\"t\":\"outgoing_request\",\"v\":1}",
+            "expected": [
+                "complete",
+                "{\"t\":\"error\",\"v\":1}\n{\"t\":\"outgoing_request\",\"v\":1}"
+            ]
+        },
+        {
+            "name": "ping",
+            "buffer": "40:v1:91988b458346f828269b10c7ea035724:PING",
+            "expected": [
+                "complete",
+                "PING"
+            ]
+        },
+        {
+            "name": "empty",
+            "buffer": "",
+            "expected": [
+                "incomplete",
+                null
+            ]
+        },
+        {
+            "name": "prefix only",
+            "buffer": "86",
+            "expected": [
+                "incomplete",
+                null
+            ]
+        },
+        {
+            "name": "prefix and colon",
+            "buffer": "86:",
+            "expected": [
+                "incomplete",
+                null
+            ]
+        },
+        {
+            "name": "partial version",
+            "buffer": "86:v",
+            "expected": [
+                "incomplete",
+                null
+            ]
+        },
+        {
+            "name": "partial key",
+            "buffer": "86:v1:91988b4583",
+            "expected": [
+                "incomplete",
+                null
+            ]
+        },
+        {
+            "name": "missing last byte",
+            "buffer": "86:v1:91988b458346f828269b10c7ea035724:{\"t\":\"error\",\"v\":1}\n{\"t\":\"outgoing_request\",\"v\":1",
+            "expected": [
+                "incomplete",
+                null
+            ]
+        },
+        {
+            "name": "wrong key",
+            "buffer": "86:v1:12b03e3f609ac0f04c54b6849657902c:{\"t\":\"error\",\"v\":1}\n{\"t\":\"outgoing_request\",\"v\":1}",
+            "expected": [
+                "rejected",
+                "ERR key"
+            ]
+        },
+        {
+            "name": "wrong version",
+            "buffer": "37:v2:91988b458346f828269b10c7ea035724:x",
+            "expected": [
+                "rejected",
+                "ERR version"
+            ]
+        },
+        {
+            "name": "malformed version",
+            "buffer": "37:xx:91988b458346f828269b10c7ea035724:x",
+            "expected": [
+                "rejected",
+                "ERR malformed"
+            ]
+        },
+        {
+            "name": "non digit prefix",
+            "buffer": "ab:v1:91988b458346f828269b10c7ea035724:x",
+            "expected": [
+                "rejected",
+                "ERR malformed"
+            ]
+        },
+        {
+            "name": "zero length",
+            "buffer": "0:",
+            "expected": [
+                "rejected",
+                "ERR malformed"
+            ]
+        },
+        {
+            "name": "too many digits",
+            "buffer": "12345678:",
+            "expected": [
+                "rejected",
+                "ERR size"
+            ]
+        },
+        {
+            "name": "oversized",
+            "buffer": "4194305:",
+            "expected": [
+                "rejected",
+                "ERR size"
+            ]
+        },
+        {
+            "name": "colon free header",
+            "buffer": "200:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "expected": [
+                "rejected",
+                "ERR malformed"
+            ]
+        },
+        {
+            "name": "only version and colon complete",
+            "buffer": "3:v1:",
+            "expected": [
+                "rejected",
+                "ERR malformed"
+            ]
+        },
+        {
+            "name": "body containing colons",
+            "buffer": "49:v1:91988b458346f828269b10c7ea035724:{\"a\":\"b:c:d\"}",
+            "expected": [
+                "complete",
+                "{\"a\":\"b:c:d\"}"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,32 @@
+{
+    "cases": [
+        {
+            "value": "550e8400-e29b-41d4-a716-446655440000",
+            "valid": true
+        },
+        {
+            "value": "550E8400-E29B-41D4-A716-446655440000",
+            "valid": true
+        },
+        {
+            "value": "550e8400e29b41d4a716446655440000",
+            "valid": false
+        },
+        {
+            "value": "550e8400-e29b-41d4-a716-44665544000",
+            "valid": false
+        },
+        {
+            "value": "g50e8400-e29b-41d4-a716-446655440000",
+            "valid": false
+        },
+        {
+            "value": "550e8400-e29b-41d4-a716-446655440000\n",
+            "valid": false
+        },
+        {
+            "value": "",
+            "valid": false
+        }
+    ]
+}

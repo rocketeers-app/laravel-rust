@@ -1,0 +1,112 @@
+{
+    "delay": [
+        {
+            "failures": 1,
+            "random": 0.0,
+            "retry_after": null,
+            "delay": 0.0
+        },
+        {
+            "failures": 1,
+            "random": 1.0,
+            "retry_after": null,
+            "delay": 1.0
+        },
+        {
+            "failures": 1,
+            "random": 0.5,
+            "retry_after": null,
+            "delay": 0.5
+        },
+        {
+            "failures": 2,
+            "random": 0.5,
+            "retry_after": null,
+            "delay": 1.0
+        },
+        {
+            "failures": 3,
+            "random": 0.25,
+            "retry_after": null,
+            "delay": 1.0
+        },
+        {
+            "failures": 6,
+            "random": 1.0,
+            "retry_after": null,
+            "delay": 32.0
+        },
+        {
+            "failures": 7,
+            "random": 1.0,
+            "retry_after": null,
+            "delay": 60.0
+        },
+        {
+            "failures": 12,
+            "random": 0.5,
+            "retry_after": null,
+            "delay": 30.0
+        },
+        {
+            "failures": 0,
+            "random": 0.5,
+            "retry_after": null,
+            "delay": 0.5
+        },
+        {
+            "failures": 1,
+            "random": 0.1,
+            "retry_after": 30,
+            "delay": 30.0
+        },
+        {
+            "failures": 8,
+            "random": 0.9,
+            "retry_after": 5,
+            "delay": 54.0
+        },
+        {
+            "failures": 3,
+            "random": 1.5,
+            "retry_after": null,
+            "delay": 4.0
+        },
+        {
+            "failures": 3,
+            "random": -1.0,
+            "retry_after": null,
+            "delay": 0.0
+        }
+    ],
+    "retry_after": [
+        {
+            "header": "30",
+            "seconds": 30
+        },
+        {
+            "header": " 12 ",
+            "seconds": 12
+        },
+        {
+            "header": "",
+            "seconds": null
+        },
+        {
+            "header": "1.5",
+            "seconds": null
+        },
+        {
+            "header": "-1",
+            "seconds": null
+        },
+        {
+            "header": "Wed, 21 Oct 2026 07:28:00 GMT",
+            "seconds": null
+        },
+        {
+            "header": "0",
+            "seconds": 0
+        }
+    ]
+}

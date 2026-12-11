@@ -1,0 +1,90 @@
+{
+    "timestamp": [
+        {
+            "time": 1765380000.0,
+            "expected": "2025-12-10T15:20:00.000Z"
+        },
+        {
+            "time": 1765380000.123456,
+            "expected": "2025-12-10T15:20:00.123Z"
+        },
+        {
+            "time": 1765380000.9999,
+            "expected": "2025-12-10T15:20:00.999Z"
+        },
+        {
+            "time": 946684800.5,
+            "expected": "2000-01-01T00:00:00.500Z"
+        }
+    ],
+    "port": [
+        {
+            "scheme": "http",
+            "port": null,
+            "expected": null
+        },
+        {
+            "scheme": "http",
+            "port": 80,
+            "expected": null
+        },
+        {
+            "scheme": "https",
+            "port": 443,
+            "expected": null
+        },
+        {
+            "scheme": "https",
+            "port": 80,
+            "expected": 80
+        },
+        {
+            "scheme": "http",
+            "port": 8080,
+            "expected": 8080
+        },
+        {
+            "scheme": "https",
+            "port": 8443,
+            "expected": 8443
+        }
+    ],
+    "duration_ms": [
+        {
+            "nanos": 0,
+            "expected": 0.0
+        },
+        {
+            "nanos": 1,
+            "expected": 0.0
+        },
+        {
+            "nanos": 4999,
+            "expected": 0.0
+        },
+        {
+            "nanos": 5000,
+            "expected": 0.01
+        },
+        {
+            "nanos": 1234567,
+            "expected": 1.23
+        },
+        {
+            "nanos": 12345678,
+            "expected": 12.35
+        },
+        {
+            "nanos": 1005000,
+            "expected": 1.01
+        },
+        {
+            "nanos": 2675000,
+            "expected": 2.68
+        },
+        {
+            "nanos": 1000000000,
+            "expected": 1000.0
+        }
+    ]
+}

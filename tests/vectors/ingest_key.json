@@ -1,0 +1,16 @@
+{
+    "cases": [
+        {
+            "token": "test-token",
+            "key": "91988b458346f828269b10c7ea035724"
+        },
+        {
+            "token": "1|abcdefghijklmnopqrstuvwxyz0123456789",
+            "key": "d20f07f8c593179e35bf957c3bb75db6"
+        },
+        {
+            "token": "",
+            "key": "c019937db11398a192475eace63c48dc"
+        }
+    ]
+}

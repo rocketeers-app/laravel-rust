@@ -1,0 +1,432 @@
+{
+    "redacted": "[redacted]",
+    "cases": [
+        {
+            "op": "array",
+            "extra_keys": [],
+            "compare": "exact",
+            "input": {
+                "current_password": "hunter2",
+                "client_secret": "sk_live_abc",
+                "refresh_token": "rt",
+                "X-Api-Key": "k",
+                "credentials": {
+                    "key": "AKIA",
+                    "secret": "s"
+                },
+                "user": {
+                    "id": 7,
+                    "sudo_password": "root",
+                    "name": "Taylor"
+                }
+            },
+            "expected": {
+                "current_password": "[redacted]",
+                "client_secret": "[redacted]",
+                "refresh_token": "[redacted]",
+                "X-Api-Key": "[redacted]",
+                "credentials": "[redacted]",
+                "user": {
+                    "id": 7,
+                    "sudo_password": "[redacted]",
+                    "name": "Taylor"
+                }
+            }
+        },
+        {
+            "op": "array",
+            "extra_keys": [],
+            "compare": "exact",
+            "input": {
+                "server_id": 4,
+                "region": "ams3",
+                "bucket": "backups",
+                "attempt": 2,
+                "enabled": true,
+                "ratio": 0.5,
+                "nothing": null
+            },
+            "expected": {
+                "server_id": 4,
+                "region": "ams3",
+                "bucket": "backups",
+                "attempt": 2,
+                "enabled": true,
+                "ratio": 0.5,
+                "nothing": null
+            }
+        },
+        {
+            "op": "array",
+            "extra_keys": [],
+            "compare": "exact",
+            "input": {
+                "code": "abc",
+                "key": "k",
+                "state": "s",
+                "Session_Id": "x",
+                "cookie_jar": "y",
+                "credit_card_number": "4111"
+            },
+            "expected": {
+                "code": "abc",
+                "key": "k",
+                "state": "s",
+                "Session_Id": "[redacted]",
+                "cookie_jar": "[redacted]",
+                "credit_card_number": "[redacted]"
+            }
+        },
+        {
+            "op": "request",
+            "extra_keys": [],
+            "compare": "exact",
+            "input": {
+                "code": "oauth-code",
+                "key": "k",
+                "state": "st",
+                "page": "2",
+                "Authorization": [
+                    "Bearer x"
+                ],
+                "x-api-key": [
+                    "k"
+                ],
+                "accept": [
+                    "text/html"
+                ]
+            },
+            "expected": {
+                "code": "[redacted]",
+                "key": "[redacted]",
+                "state": "[redacted]",
+                "page": "2",
+                "Authorization": "[redacted]",
+                "x-api-key": "[redacted]",
+                "accept": [
+                    "text/html"
+                ]
+            }
+        },
+        {
+            "op": "array",
+            "extra_keys": [
+                "IBAN",
+                "bsn"
+            ],
+            "compare": "exact",
+            "input": {
+                "iban": "NL91",
+                "Customer-IBAN": "x",
+                "customer_bsn": "1",
+                "name": "n"
+            },
+            "expected": {
+                "iban": "[redacted]",
+                "Customer-IBAN": "[redacted]",
+                "customer_bsn": "[redacted]",
+                "name": "n"
+            }
+        },
+        {
+            "op": "string",
+            "extra_keys": [],
+            "compare": "exact",
+            "input": "Authorization: Bearer abc.DEF-ghi_jkl|mno and more",
+            "expected": "Authorization: Bearer [redacted] and more"
+        },
+        {
+            "op": "string",
+            "extra_keys": [],
+            "compare": "exact",
+            "input": "authorization: basic dXNlcjpwYXNz= trailing",
+            "expected": "authorization: basic [redacted] trailing"
+        },
+        {
+            "op": "string",
+            "extra_keys": [],
+            "compare": "exact",
+            "input": "MYSQL_PWD='s3cr3t' mysql -u root",
+            "expected": "MYSQL_PWD=[redacted] mysql -u root"
+        },
+        {
+            "op": "string",
+            "extra_keys": [],
+            "compare": "exact",
+            "input": "MYSQL_PWD=\"two words\" mysql; MYSQL_PWD=plain mysqldump",
+            "expected": "MYSQL_PWD=[redacted] mysql; MYSQL_PWD=[redacted] mysqldump"
+        },
+        {
+            "op": "string",
+            "extra_keys": [],
+            "compare": "exact",
+            "input": "mysqldump --password=\"x y\" --password=bare --password='quoted'",
+            "expected": "mysqldump --password=[redacted] --password=[redacted] --password=[redacted]"
+        },
+        {
+            "op": "string",
+            "extra_keys": [],
+            "compare": "exact",
+            "input": "sshpass -p hunter2 ssh root@host",
+            "expected": "sshpass -p [redacted] ssh root@host"
+        },
+        {
+            "op": "string",
+            "extra_keys": [],
+            "compare": "exact",
+            "input": "CREATE USER 'a'@'%' identified by 'it''s secret';",
+            "expected": "CREATE USER 'a'@'%' identified by [redacted];"
+        },
+        {
+            "op": "string",
+            "extra_keys": [],
+            "compare": "exact",
+            "input": "before -----BEGIN RSA PRIVATE KEY-----\nMIIEowIBAAKCAQEA1x\nabcDEF==\n-----END RSA PRIVATE KEY----- after",
+            "expected": "before [redacted] after"
+        },
+        {
+            "op": "string",
+            "extra_keys": [],
+            "compare": "exact",
+            "input": "GET https://api.example.test/callback?code=abc123&state=xyz&page=2&api_key=zz&client-secret=q#frag",
+            "expected": "GET https://api.example.test/callback?code=[redacted]&state=xyz&page=2&api_key=[redacted]&client-secret=[redacted]#frag"
+        },
+        {
+            "op": "string",
+            "extra_keys": [],
+            "compare": "exact",
+            "input": "https://x.test/download?signature=abcdef&expires=123&X-Amz-Credential=AKIA%2F",
+            "expected": "https://x.test/download?signature=[redacted]&expires=123&X-Amz-Credential=[redacted]"
+        },
+        {
+            "op": "string",
+            "extra_keys": [],
+            "compare": "exact",
+            "input": "nothing to see here: ?page=2&sort=name",
+            "expected": "nothing to see here: ?page=2&sort=name"
+        },
+        {
+            "op": "string",
+            "extra_keys": [],
+            "compare": "json",
+            "input": "{\"user\":\"taylor\",\"password\":\"secret\",\"nested\":{\"token\":\"t\",\"list\":[1,2]}}",
+            "expected": "{\"user\":\"taylor\",\"password\":\"[redacted]\",\"nested\":{\"token\":\"[redacted]\",\"list\":[1,2]}}"
+        },
+        {
+            "op": "string",
+            "extra_keys": [],
+            "compare": "json",
+            "input": "[{\"api_key\":\"k\",\"id\":1},{\"id\":2}]",
+            "expected": "[{\"api_key\":\"[redacted]\",\"id\":1},{\"id\":2}]"
+        },
+        {
+            "op": "string",
+            "extra_keys": [],
+            "compare": "exact",
+            "input": "  {not json at all",
+            "expected": "  {not json at all"
+        },
+        {
+            "op": "code",
+            "extra_keys": [],
+            "compare": "exact",
+            "input": "$client->withToken('x')->header('Authorization: Bearer sk_live_123');",
+            "expected": "$client->withToken('x')->header('Authorization: Bearer [redacted]');"
+        },
+        {
+            "op": "code_snippet",
+            "extra_keys": [],
+            "compare": "exact",
+            "input": {
+                "10": "$key = <<<KEY",
+                "11": "-----BEGIN RSA PRIVATE KEY-----",
+                "12": "MIIEowIBAAKCAQEA1x",
+                "13": "-----END RSA PRIVATE KEY-----",
+                "14": "KEY;"
+            },
+            "expected": {
+                "10": "$key = <<<KEY",
+                "11": "[redacted]",
+                "12": "[redacted]",
+                "13": "[redacted]",
+                "14": "KEY;"
+            }
+        },
+        {
+            "op": "code_snippet",
+            "extra_keys": [],
+            "compare": "exact",
+            "input": {
+                "20": "    abcDEF==",
+                "21": "    -----END RSA PRIVATE KEY-----';",
+                "22": "    return $key;"
+            },
+            "expected": {
+                "20": "    [redacted]",
+                "21": "    [redacted]';",
+                "22": "    return $key;"
+            }
+        },
+        {
+            "op": "code_snippet",
+            "extra_keys": [],
+            "compare": "exact",
+            "input": {
+                "30": "    $k = '-----BEGIN PRIVATE KEY-----",
+                "31": "      MIIB",
+                "32": "    ';"
+            },
+            "expected": {
+                "30": "    $k = '[redacted]",
+                "31": "      [redacted]",
+                "32": "    [redacted]"
+            }
+        },
+        {
+            "op": "trace",
+            "extra_keys": [],
+            "compare": "exact",
+            "input": [
+                {
+                    "file": "src/a.rs",
+                    "line": 3,
+                    "function": "handler",
+                    "application_frame": true,
+                    "code_snippet": {
+                        "2": "let token = \"x\";",
+                        "3": "post(\"Authorization: Bearer abc\")"
+                    }
+                },
+                {
+                    "file": "vendor/x",
+                    "line": 9,
+                    "function": "call",
+                    "application_frame": false
+                }
+            ],
+            "expected": [
+                {
+                    "file": "src/a.rs",
+                    "line": 3,
+                    "function": "handler",
+                    "application_frame": true,
+                    "code_snippet": {
+                        "2": "let token = \"x\";",
+                        "3": "post(\"Authorization: Bearer [redacted]\")"
+                    }
+                },
+                {
+                    "file": "vendor/x",
+                    "line": 9,
+                    "function": "call",
+                    "application_frame": false
+                }
+            ]
+        },
+        {
+            "op": "payload",
+            "extra_keys": [],
+            "compare": "exact",
+            "input": {
+                "environment": "production",
+                "code": 500,
+                "exception": "core::io::error::Error",
+                "message": "Request to https://hooks.test/x?token=abc failed",
+                "context": {
+                    "user.id": 7,
+                    "api_token": "secret",
+                    "tenant": "acme"
+                },
+                "querystring": {
+                    "code": "c",
+                    "page": "1"
+                },
+                "inputs": {
+                    "email": "a@b.test",
+                    "password": "p",
+                    "key": "k"
+                },
+                "headers": {
+                    "authorization": [
+                        "Bearer x"
+                    ],
+                    "cookie": [
+                        "a=b"
+                    ],
+                    "user-agent": [
+                        "curl/8"
+                    ]
+                },
+                "cookies": {
+                    "laravel_session": "abc",
+                    "theme": "dark"
+                },
+                "sessions": {
+                    "_token": "t",
+                    "cart": [
+                        1,
+                        2
+                    ]
+                },
+                "trace": [
+                    {
+                        "file": "src/main.rs",
+                        "line": 1,
+                        "code_snippet": {
+                            "1": "Authorization: Bearer abc"
+                        }
+                    }
+                ],
+                "body": "{\"job\":\"SendMail\",\"data\":{\"password\":\"x\"}}"
+            },
+            "expected": {
+                "environment": "production",
+                "code": 500,
+                "exception": "core::io::error::Error",
+                "message": "Request to https://hooks.test/x?token=[redacted] failed",
+                "context": {
+                    "user.id": 7,
+                    "api_token": "[redacted]",
+                    "tenant": "acme"
+                },
+                "querystring": {
+                    "code": "[redacted]",
+                    "page": "1"
+                },
+                "inputs": {
+                    "email": "a@b.test",
+                    "password": "[redacted]",
+                    "key": "[redacted]"
+                },
+                "headers": {
+                    "authorization": "[redacted]",
+                    "cookie": "[redacted]",
+                    "user-agent": [
+                        "curl/8"
+                    ]
+                },
+                "cookies": {
+                    "laravel_session": "[redacted]",
+                    "theme": "dark"
+                },
+                "sessions": {
+                    "_token": "[redacted]",
+                    "cart": [
+                        1,
+                        2
+                    ]
+                },
+                "trace": [
+                    {
+                        "file": "src/main.rs",
+                        "line": 1,
+                        "code_snippet": {
+                            "1": "Authorization: Bearer [redacted]"
+                        }
+                    }
+                ],
+                "body": "{\"job\":\"SendMail\",\"data\":{\"password\":\"[redacted]\"}}"
+            }
+        }
+    ]
+}

@@ -1,0 +1,54 @@
+{
+    "path": "rocketeers/horizon/stats",
+    "purpose": "horizon-stats",
+    "sign": [
+        {
+            "expires": 4102444800,
+            "secret": "01a26110-1e1c-70b8-b87b-43deae099dfc",
+            "signature": "0f2b819bf0e71b197cdbc064d7d8ad07ad25766a268c6568f496c3e875b29f76"
+        },
+        {
+            "expires": 1765380000,
+            "secret": "another-secret",
+            "signature": "7dae1fd129f126dd494d91a371dcc38a18dee664687ad688106ce042c4f3448a"
+        }
+    ],
+    "verify": [
+        {
+            "signature": "0f2b819bf0e71b197cdbc064d7d8ad07ad25766a268c6568f496c3e875b29f76",
+            "expires": "4102444800",
+            "secret": "01a26110-1e1c-70b8-b87b-43deae099dfc",
+            "valid": true
+        },
+        {
+            "signature": "fd122b86a1e95d797a6c0cc5d0abf39ad0c14350ff8d0720b18b62a22c071dd7",
+            "expires": "946684800",
+            "secret": "01a26110-1e1c-70b8-b87b-43deae099dfc",
+            "valid": false
+        },
+        {
+            "signature": "0f2b819bf0e71b197cdbc064d7d8ad07ad25766a268c6568f496c3e875b29f76",
+            "expires": "4102444800",
+            "secret": "wrong",
+            "valid": false
+        },
+        {
+            "signature": "0f2b819bf0e71b197cdbc064d7d8ad07ad25766a268c6568f496c3e875b29f76",
+            "expires": "4102444800x",
+            "secret": "01a26110-1e1c-70b8-b87b-43deae099dfc",
+            "valid": false
+        },
+        {
+            "signature": "",
+            "expires": "4102444800",
+            "secret": "01a26110-1e1c-70b8-b87b-43deae099dfc",
+            "valid": false
+        },
+        {
+            "signature": "0f2b819bf0e71b197cdbc064d7d8ad07ad25766a268c6568f496c3e875b29f76",
+            "expires": "4102444800",
+            "secret": "",
+            "valid": false
+        }
+    ]
+}

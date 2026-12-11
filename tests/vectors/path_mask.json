@@ -1,0 +1,53 @@
+{
+    "mask": "*****",
+    "cases": [
+        {
+            "path": "/",
+            "expected": "/"
+        },
+        {
+            "path": "",
+            "expected": ""
+        },
+        {
+            "path": "/users/42",
+            "expected": "/users/42"
+        },
+        {
+            "path": "/bot123456:AAHdqTcvCH1vGWJxfSeofSAs0K5PALDsaw/sendMessage",
+            "expected": "/bot*****/sendMessage"
+        },
+        {
+            "path": "/hooks/T0000000/B000000/XXXXXXXXXXXXXXXXXXXXXXXX",
+            "expected": "/hooks/T0000000/B000000/XXXXXXXXXXXXXXXXXXXXXXXX"
+        },
+        {
+            "path": "/files/550e8400-e29b-41d4-a716-446655440000",
+            "expected": "/files/550e8400-e29b-41d4-a716-446655440000"
+        },
+        {
+            "path": "/v1/charges/ch_3NqLb2BvX9a8YcDf",
+            "expected": "/v1/charges/*****"
+        },
+        {
+            "path": "/short1a2b",
+            "expected": "/short1a2b"
+        },
+        {
+            "path": "/onlylettersbutverylongsegmenthere",
+            "expected": "/onlylettersbutverylongsegmenthere"
+        },
+        {
+            "path": "/1234567890123456789",
+            "expected": "/1234567890123456789"
+        },
+        {
+            "path": "/a//b/",
+            "expected": "/a//b/"
+        },
+        {
+            "path": "/download/abcdefghij123456/report.pdf",
+            "expected": "/download/*****/report.pdf"
+        }
+    ]
+}
